@@ -1,0 +1,1 @@
+def ks_curve(): pass

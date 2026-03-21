@@ -1,0 +1,1 @@
+Aqui teremos todas as métricas que são usadas em crédito.
