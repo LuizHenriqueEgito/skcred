@@ -1,1 +1,1 @@
-Aqui iremos passar o modelo e a base e ter um relatório completo do comço ao fim de tudo que é importante.
+Aqui iremos passar o modelo e a base e ter um relatório completo do começo ao fim de tudo que é importante.
