@@ -1,7 +1,8 @@
+import pandas as pd
 import polars as pl
-from copy import deepcopy
+import matplotlib.pyplot as plt
 from typing import Callable
-from utils.dataframe_handler import (
+from ..utils.dataframe_handler import (
     DataFrame,
     Series,
     to_polars,
@@ -87,3 +88,21 @@ def stress_test(
     )
 
     return to_output(result_df, _return_pandas)
+
+def plot_stress_test(df: DataFrame) -> None:
+    df = pd.DataFrame(df)
+    df_pivot = df.pivot(
+        values='delta',
+        index='group',
+        columns='scenario'
+    )
+
+    fig, ax = plt.subplots()
+    df_pivot.plot(kind='bar', ax=ax)
+    ax.set_title("Stress Test")
+    ax.set_xlabel("Grupo de features")
+    ax.set_ylabel("Delta (↓ metric)")
+    ax.grid(True, linestyle=':')
+    ax.set_xticklabels(ax.get_xticklabels(), rotation=0)
+    fig.tight_layout()
+    plt.show()
